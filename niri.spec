@@ -26,12 +26,13 @@ BuildRequires:	pango-devel
 BuildRequires:	pipewire-devel >= 0.3.33
 BuildRequires:	pixman-devel
 BuildRequires:	pkgconfig
-BuildRequires:	rpmbuild(macros) >= 2.004
+BuildRequires:	rpmbuild(macros) >= 2.050
 BuildRequires:	rust >= 1.80.1
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	udev-devel
 BuildRequires:	xorg-lib-libxkbcommon-devel
 BuildRequires:	xz
+%{?rust_req}
 Requires:	libinput >= 1.21.0
 Requires:	pipewire-libs >= 0.3.33
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
