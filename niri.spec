@@ -4,11 +4,11 @@ Version:	25.02
 Release:	1
 License:	GPL v3
 Group:		Applications
-Source0:	https://github.com/YaLTeR/niri/archive/v%{version}/%{name}-%{version}.tar.gz
+Source0:	https://github.com/niri-wm/niri/archive/v%{version}/%{name}-%{version}.tar.gz
 # Source0-md5:	7557b861a3db42b24e5a064d72670dd3
 Source1:	%{name}-crates-%{version}.tar.xz
 # Source1-md5:	b329cdc38325178884be9e97f4a8d212
-URL:		https://github.com/YaLTeR/niri
+URL:		https://niri-wm.github.io/niri/
 BuildRequires:	Mesa-libgbm-devel
 BuildRequires:	cairo-devel
 BuildRequires:	cairo-gobject-devel
