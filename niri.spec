@@ -1,16 +1,16 @@
 Summary:	A scrollable-tiling Wayland compositor
 Name:		niri
-Version:	25.02
+Version:	26.12
 Release:	1
 License:	GPL v3
 Group:		Applications
 Source0:	https://github.com/niri-wm/niri/archive/v%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	7557b861a3db42b24e5a064d72670dd3
+# Source0-md5:	d87a571a476cbbcc99b4ceaa1cb2db35
 Source1:	%{name}-crates-%{version}.tar.xz
-# Source1-md5:	b329cdc38325178884be9e97f4a8d212
-URL:		https://niri-wm.github.io/niri/
+# Source1-md5:	de32180687e7646996d5ef2375fe990e
+URL:		https://github.com/niri-wm/niri
 BuildRequires:	Mesa-libgbm-devel
-BuildRequires:	cairo-devel
+BuildRequires:	cairo-devel >= 1.14
 BuildRequires:	cairo-gobject-devel
 BuildRequires:	cargo
 BuildRequires:	clang
@@ -19,10 +19,13 @@ BuildRequires:	clang-devel
 %else
 BuildRequires:	clang-devel(x86-64)
 %endif
-BuildRequires:	libdisplay-info-devel >= 0.2
-BuildRequires:	libinput-devel >= 1.21.0
+BuildRequires:	glib2-devel >= 1:2.56
+BuildRequires:	libdisplay-info-devel < 0.5.0
+BuildRequires:	libdisplay-info-devel >= 0.1.0
+BuildRequires:	libdrm-devel
+BuildRequires:	libinput-devel >= 1.30.0
 BuildRequires:	libseat-devel
-BuildRequires:	pango-devel
+BuildRequires:	pango-devel >= 1.40
 BuildRequires:	pipewire-devel >= 0.3.33
 BuildRequires:	pixman-devel
 BuildRequires:	pkgconfig
@@ -30,11 +33,13 @@ BuildRequires:	rpmbuild(macros) >= 2.050
 BuildRequires:	rust >= 1.80.1
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	udev-devel
+BuildRequires:	wayland-devel
 BuildRequires:	xorg-lib-libxkbcommon-devel
 BuildRequires:	xz
 %{?rust_req}
-Requires:	libinput >= 1.21.0
-Requires:	pipewire-libs >= 0.3.33
+Requires:	libinput%{?_isa} >= 1.30.0
+Requires:	pipewire-libs%{?_isa} >= 0.3.33
+Requires:	wayland%{?_isa}
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %define		_enable_debug_packages	0
@@ -66,12 +71,9 @@ cat >.cargo/config.toml <<EOF
 registry = 'https://github.com/rust-lang/crates.io-index'
 replace-with = 'vendored-sources'
 
-[source."git+https://github.com/Smithay/smithay.git"]
+[source."git+https://github.com/Smithay/smithay.git?rev=907cdaa774f9d7d62a2767a4de98bd4c6780df12"]
 git = "https://github.com/Smithay/smithay.git"
-replace-with = "vendored-sources"
-
-[source."git+https://gitlab.freedesktop.org/pipewire/pipewire-rs.git"]
-git = "https://gitlab.freedesktop.org/pipewire/pipewire-rs.git"
+rev = "907cdaa774f9d7d62a2767a4de98bd4c6780df12"
 replace-with = "vendored-sources"
 
 [source.vendored-sources]
